@@ -29,6 +29,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("id-token: write", workflow)
         self.assertIn("build_release.py --all-current", workflow)
         self.assertIn("publish_releases.py", workflow)
+        self.assertIn("actions/configure-pages@v6", workflow)
         self.assertIn("actions/deploy-pages", workflow)
         self.assertIn("cache-dependency-path: requirements-dev.txt", workflow)
 
