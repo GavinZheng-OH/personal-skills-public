@@ -20,6 +20,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("validate_library.py", workflow)
         self.assertIn("build_catalog.py --check", workflow)
         self.assertIn("python -m unittest", workflow)
+        self.assertIn("cache-dependency-path: requirements-dev.txt", workflow)
 
     def test_main_merge_deploys_pages_and_idempotent_releases(self):
         workflow = (REPO / ".github" / "workflows" / "release-pages.yml").read_text(encoding="utf-8")
@@ -29,6 +30,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("build_release.py --all-current", workflow)
         self.assertIn("publish_releases.py", workflow)
         self.assertIn("actions/deploy-pages", workflow)
+        self.assertIn("cache-dependency-path: requirements-dev.txt", workflow)
 
 
 if __name__ == "__main__":
